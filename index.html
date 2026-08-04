@@ -200,6 +200,7 @@
 
     .about-section,
     .projects,
+    .live-showcase,
     .services,
     .faq,
     .footer-highlights,
@@ -283,6 +284,7 @@
     }
     
     .projects,
+    .live-showcase,
     .services,
     .faq {
         animation: ltr both;
@@ -308,15 +310,15 @@
         transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
       }
       
-      
       .project-card:hover,
       .service-box:hover {
         border-color: rgba(255,255,255,0.22);
-      transform: translateY(-4px) scale(1.05) rotate(1deg);
-    }
+        transform: translateY(-4px) scale(1.05) rotate(1deg);
+      }
     
     .project-card h3,
-    .service-box h3 {
+    .service-box h3,
+    .demo-info h3 {
       font-family: 'Italiana', serif;
       font-size: 1.8rem;
       color: #ffffff;
@@ -326,10 +328,85 @@
 
     .project-card p,
     .service-box p,
-    .faq-list p {
+    .faq-list p,
+    .demo-info p {
       font-size: 0.9rem;
       line-height: 1.8;
       color: rgba(255,255,255,0.68);
+    }
+
+    /* Dedicated Live Showcase Section Styles */
+    .live-demo-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .live-demo-card {
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.02);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      transition: border-color 0.4s ease, transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .live-demo-card:hover {
+      border-color: rgba(255,255,255,0.22);
+      transform: translateY(-4px);
+    }
+
+    .iframe-container {
+      width: 100%;
+      height: 80vh;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #000000;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .iframe-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      overflow: scroll;
+    }
+
+    /* Hide webkit scrollbars inside iframe wrapper */
+    .iframe-container iframe::-webkit-scrollbar {
+      display: none;
+    }
+
+    .demo-info-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .demo-action-btn {
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 10px 18px;
+      font-size: 0.65rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: transparent;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .demo-action-btn:hover {
+      background: #ffffff;
+      color: #080808;
     }
 
     .project-tags {
@@ -644,6 +721,10 @@
       .contact-section {
         gap: 60px;
       }
+
+      .iframe-container {
+        height: 380px;
+      }
     }
 
     @media screen and (max-width: 768px) {
@@ -730,6 +811,14 @@
         flex-wrap: wrap;
         gap: 20px;
       }
+
+      .iframe-container {
+        height: 280px;
+      }
+
+      .live-demo-card {
+        padding: 20px;
+      }
     }
   </style>
 </head>
@@ -766,6 +855,7 @@
       <a href="#Hero">Home</a>
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
+      <a href="#live-demos">Live Demos</a>
       <a href="#services">Services</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -808,6 +898,22 @@
 
     <div class="project-list">
       <article class="project-card">
+        <h3>Yuvraj Saroye Hosiery</h3>
+        <p>A digital platform designed for textile manufacturing and commercial enterprise presentation.</p>
+        <div class="project-tags">
+          <span>E-Commerce</span><span>Web Design</span><span>Vercel</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <h3>Interactive Snake Game</h3>
+        <p>A custom JavaScript browser game engine engineered with clean visual dynamics and fluid input feedback.</p>
+        <div class="project-tags">
+          <span>JavaScript</span><span>HTML5 Canvas</span><span>Game Dev</span>
+        </div>
+      </article>
+
+      <article class="project-card">
         <h3>Premium Portfolio Website</h3>
         <p>Built a responsive editorial-style portfolio with smooth motion, strong typography, and a clean visual hierarchy.</p>
         <div class="project-tags">
@@ -828,6 +934,64 @@
         <p>Produced cinematic edits with pacing, color grading, and polished transitions for a stronger brand presence.</p>
         <div class="project-tags">
           <span>Video Editing</span><span>Color Grading</span><span>Motion</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <h3>Next can be yours!</h3>
+        <p>Contact me to make your project</p>
+        <div class="project-tags">
+          <span>Websites</span><span>Video Editing</span><span>designed websiteS</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Dedicated Live Demos Showcase Section -->
+  <section class="live-showcase" id="live-demos">
+    <div class="section-head">
+      <div class="about-meta">// Interactive Previews</div>
+      <h2 class="section-title">Live Application Demos</h2>
+    </div>
+
+    <div class="live-demo-grid">
+      <article class="live-demo-card">
+        <div class="demo-info">
+          <div class="demo-info-header">
+            <h3>Yuvraj Saroye Hosiery</h3>
+            <a href="https://yuvrajsaroyehosiery.vercel.app" target="_blank" rel="noopener noreferrer" class="demo-action-btn">
+              Open Full Site <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+          <p>
+            An enterprise-focused web application crafted for a modern hosiery manufacturing client. It delivers a fast, responsive interface showcasing full product lines with clean visual hierarchy.
+          </p>
+          <div class="project-tags">
+            <span>Commercial Web App</span><span>Responsive Design</span><span>Vercel Deployment</span>
+          </div>
+        </div>
+        <div class="iframe-container">
+          <iframe src="https://yuvrajsaroyehosiery.vercel.app" title="Yuvraj Saroye Hosiery Live Preview" loading="lazy" scrolling="hide"></iframe>
+        </div>
+      </article>
+
+      <article class="live-demo-card">
+        <div class="demo-info">
+          <div class="demo-info-header">
+            <h3>Classic Snake Game Engine</h3>
+            <a href="https://snake-game-yuvraj.vercel.app" target="_blank" rel="noopener noreferrer" class="demo-action-btn">
+              Play Game <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+          <p>
+            An interactive JavaScript application built from scratch utilizing the HTML5 Canvas API. Designed with fluid input handling, instant collision detection, and modern retro UI styling.
+          </p>
+          <div class="project-tags">
+            <span>JavaScript Game Engine</span><span>HTML5 Canvas</span><span>Web Application</span>
+          </div>
+        </div>
+        <div class="iframe-container">
+          <iframe src="https://snake-game-yuvraj.vercel.app" title="Snake Game Live Preview" loading="lazy" scrolling="hide"></iframe>
         </div>
       </article>
     </div>
@@ -945,6 +1109,7 @@
         <a href="#Hero">Top</a>
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
+        <a href="#live-demos">Live Demos</a>
         <a href="#services">Services</a>
       </div>
       <div class="footer-info-text">
