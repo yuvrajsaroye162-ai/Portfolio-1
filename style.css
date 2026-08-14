@@ -1,5 +1,9 @@
 :root {
-  /* Original Monochrome Dark Theme (Crisp, High-Resolution, Ultra-Smooth) */
+  /* Cursor Variable Coordinates */
+  --x: 50vw;
+  --y: 50vh;
+
+  /* Original Dark Theme */
   --bg-color: #080808;
   --text-color: #d4d4d4;
   --title-color: #ffffff;
@@ -16,7 +20,7 @@
   --button-text: #080808;
   --header-gradient: linear-gradient(to bottom, rgba(8, 8, 8, 0.95) 70%, rgba(8, 8, 8, 0));
   
-  /* Tag Colors for Dark Theme (Monochrome) */
+  /* Tag Styling */
   --tag-bg-1: rgba(255, 255, 255, 0.06);
   --tag-text-1: rgba(255, 255, 255, 0.8);
   --tag-bg-2: rgba(255, 255, 255, 0.06);
@@ -26,13 +30,13 @@
 }
 
 [data-theme="light"] {
-  /* Colorful, High-Energy Light Theme */
+  /* Vibrant Light Theme */
   --bg-color: #f0eef8;
   --text-color: #2b2b36;
   --title-color: #0e0d20;
   --subtext-color: #434059;
-  --meta-color: #ff4d00;               /* Sunset Orange Accent */
-  --accent-color: #0055ff;             /* Electric Blue Accent */
+  --meta-color: #ff4d00;
+  --accent-color: #0055ff;
   --nav-link: #3d3957;
   --border-color: rgba(108, 92, 231, 0.2);
   --border-hover: #ff4d00;
@@ -43,7 +47,6 @@
   --button-text: #ffffff;
   --header-gradient: linear-gradient(to bottom, #f0eef8 70%, rgba(240, 238, 248, 0));
   
-  /* Tag Colors for Light Theme */
   --tag-bg-1: #ffeaa7;
   --tag-text-1: #d63031;
   --tag-bg-2: #e8f8f5;
@@ -58,22 +61,40 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Lenis Scroll Hardware Optimization */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 html::-webkit-scrollbar {
   display: none;
 }
 
-body {
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.4s ease, color 0.4s ease;
+section, 
+.about-section, 
+.footer-highlights, 
+.contact-section {
+  scroll-margin-top: 100px;
 }
 
 header {
@@ -100,7 +121,6 @@ header {
   text-transform: uppercase;
 }
 
-/* Theme Toggle Button */
 .theme-toggle-btn {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
@@ -125,7 +145,6 @@ header {
   transform: translateY(-2px);
 }
 
-/* Toggle Icon Display Control */
 [data-theme="light"] .icon-moon,
 [data-theme="dark"] .icon-sun,
 :root:not([data-theme="light"]) .icon-sun {
@@ -201,7 +220,6 @@ header {
 .hero-copy {
   max-width: 900px;
   z-index: 3;
-  animation: cinematicReveal 1.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .hero-main-title {
@@ -211,7 +229,6 @@ header {
   color: var(--title-color);
   line-height: 0.9;
   letter-spacing: -2px;
-  animation: cinematicReveal 1.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-theme="light"] .hero-main-title {
@@ -227,7 +244,6 @@ header {
   line-height: 1.9;
   color: var(--subtext-color);
   letter-spacing: 0.2px;
-  animation: cinematicReveal 1.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .hero-actions {
@@ -269,9 +285,6 @@ header {
   pointer-events: none;
   z-index: 1;
   filter: grayscale(100%) contrast(110%);
-  animation: heroFadeOut cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-  animation-timeline: view();
-  animation-range: 50% 90%;
 }
 
 .about-section,
@@ -299,9 +312,6 @@ header {
   display: grid;
   grid-template-columns: 1fr;
   gap: 40px;
-  animation: scrollReveal linear both;
-  animation-timeline: view();
-  animation-range: 0% 30%;
 }
 
 .about-icons {
@@ -315,11 +325,12 @@ header {
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 1.5px var(--meta-color);
   transition: 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  will-change: transform;
 }
 
 .about-icons i:hover {
   -webkit-text-stroke: 1.5px var(--accent-color);
-  transform: translateY(-5px) scale(1.1);
+  transform: translateY(-8px) scale(1.15) !important;
 }
 
 .about-meta {
@@ -345,9 +356,6 @@ header {
 .section-head {
   margin-bottom: 40px;
   text-align: center;
-  animation: ltr both;
-  animation-timeline: view();
-  animation-range: 0 35%;
 }
 
 .section-title {
@@ -356,18 +364,12 @@ header {
   color: var(--title-color);
   font-weight: 400;
   line-height: 1.1;
-  animation: ltr both;
-  animation-timeline: view();
-  animation-range: 0 35%;
 }
 
 .projects,
 .live-showcase,
 .services,
 .faq {
-  animation: ltr both;
-  animation-timeline: view();
-  animation-range: 0 35%;
   padding: 140px 5%;
 }
 
@@ -375,9 +377,6 @@ header {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
-  animation: ltr both;
-  animation-timeline: view();
-  animation-range: 0 35%;
 }
 
 .project-card,
@@ -390,13 +389,14 @@ header {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+  will-change: transform, opacity;
 }
 
 .project-card:hover,
 .service-box:hover {
   border-color: var(--border-hover);
   background: var(--card-hover-bg);
-  transform: translateY(-6px);
+  transform: translateY(-8px) scale(1.02) !important;
 }
 
 .project-card h3,
@@ -438,11 +438,12 @@ header {
   grid-template-columns: 1fr;
   gap: 28px;
   transition: border-color 0.4s ease, transform 0.4s cubic-bezier(0.19, 1, 0.22, 1), background 0.4s ease;
+  will-change: transform, opacity;
 }
 
 .live-demo-card:hover {
   border-color: var(--border-hover);
-  transform: translateY(-4px);
+  transform: translateY(-6px) !important;
 }
 
 .iframe-container {
@@ -459,11 +460,6 @@ header {
   width: 100%;
   height: 100%;
   border: none;
-  overflow: scroll;
-}
-
-.iframe-container iframe::-webkit-scrollbar {
-  display: none;
 }
 
 .demo-info-header {
@@ -550,6 +546,7 @@ header {
   box-shadow: var(--card-shadow);
   backdrop-filter: blur(8px);
   transition: 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  will-change: transform, opacity;
 }
 
 .faq-list summary {
@@ -563,7 +560,7 @@ header {
 
 .faq-list details:hover {
   border-color: var(--border-hover);
-  transform: translateY(-3px);
+  transform: translateY(-3px) !important;
 }
 
 .faq-list summary::-webkit-details-marker {
@@ -587,9 +584,7 @@ header {
   border-top: 1px solid var(--border-color);
   align-items: start;
   gap: 40px;
-  animation: scrollReveal linear both;
-  animation-timeline: view();
-  animation-range: 0% 30%;
+  will-change: transform, opacity;
 }
 
 .grid-content:last-of-type {
@@ -629,9 +624,7 @@ header {
   grid-template-columns: 1fr 1fr;
   gap: 120px;
   align-items: start;
-  animation: scrollReveal linear both;
-  animation-timeline: view();
-  animation-range: 0% 30%;
+  will-change: transform, opacity;
 }
 
 .contact-title-box p {
@@ -779,46 +772,6 @@ header {
   line-height: 1.8;
   text-align: right;
   color: var(--subtext-color);
-}
-
-@keyframes ltr {
-  from {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
-}
-
-@keyframes cinematicReveal {
-  from {
-    opacity: 0;
-    transform: translateY(80px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes scrollReveal {
-  from {
-    opacity: 0;
-    transform: translateY(120%);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes heroFadeOut {
-  from {
-    opacity: 0.15;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(0.8) translateY(-30px);
-  }
 }
 
 @media screen and (max-width: 1024px) {
