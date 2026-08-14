@@ -28,6 +28,20 @@
   <meta property="og:url" content="https://yourdomain.com/">
 
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Optimization for iframe cards to eliminate scroll lag */
+    .live-showcase .live-demo-card,
+    .live-showcase .section-head {
+      will-change: auto;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+    
+    .iframe-container iframe {
+      pointer-events: auto;
+      will-change: transform;
+    }
+  </style>
 </head>
 <body>
   <!-- Loader --> 
@@ -157,15 +171,15 @@
     </div>
   </section>
 
-  <!-- Live Demos Section -->
+  <!-- Live Demos Section (Animations Removed For Performance) -->
   <section class="live-showcase" id="live-demos">
-    <div class="section-head jump-on-scroll">
+    <div class="section-head">
       <div class="about-meta">// Interactive Previews</div>
       <h2 class="section-title">Live Application Demos</h2>
     </div>
 
     <div class="live-demo-grid">
-      <article class="live-demo-card jump-on-scroll">
+      <article class="live-demo-card">
         <div class="demo-info">
           <div class="demo-info-header">
             <h3>Yuvraj Saroye Hosiery</h3>
@@ -185,7 +199,7 @@
         </div>
       </article>
 
-      <article class="live-demo-card jump-on-scroll">
+      <article class="live-demo-card">
         <div class="demo-info">
           <div class="demo-info-header">
             <h3>Classic Snake Game Engine</h3>
@@ -360,7 +374,7 @@
     }
     requestAnimationFrame(raf);
 
-    // 3. RECURRING SCROLL ANIMATIONS (Plays Forward on Scroll Down, Reverses on Scroll Up)
+    // 3. RECURRING SCROLL ANIMATIONS (Excludes iframe section for optimum performance)
     
     // Individual element spring jumps
     gsap.utils.toArray('.jump-on-scroll').forEach((elem) => {
